@@ -1,0 +1,174 @@
+borrar ips de todos los routers:
+
+configure terminal
+interface eth0.0
+no ip address 192.168.0.1/24
+end
+
+
+configure terminal
+interface eth0.1
+no ip address 192.168.1.1/24
+end
+
+
+configure terminal
+interface eth0.2
+no ip address 192.168.2.1/24
+end
+
+
+configure terminal
+interface eth0.3
+no ip address 192.168.3.1/24
+end
+
+configure terminal
+interface eth0.4
+no ip address 192.168.4.1/24
+end
+
+configure terminal
+interface wlan0
+no ip address 192.168.5.1/24
+end
+
+
+R1:
+
+
+configure terminal
+interface eth0.1
+ip address 10.0.29.1/25
+end
+
+configure terminal
+interface eth0.2
+ip address 10.0.29.186/30
+end
+
+configure terminal
+interface eth0.3
+ip address 10.0.29.177/30
+end
+
+
+
+configure terminal
+router rip
+redistribute connected
+network eth0.2
+network eth0.3
+exit
+
+R2:
+
+
+configure terminal
+interface eth0.1
+ip address 10.0.29.129/27
+end
+
+configure terminal
+interface eth0.2
+ip address 10.0.29.178/30
+end
+
+configure terminal
+interface eth0.3
+ip address 10.0.29.181/30
+end
+
+configure terminal
+router rip
+redistribute connected
+network eth0.2
+network eth0.3
+exit
+
+R3:
+
+configure terminal
+interface eth0.1
+ip address 10.0.29.161/28
+end
+
+configure terminal
+interface eth0.2
+ip address 10.0.29.189/30
+end
+
+configure terminal
+interface eth0.3
+ip address 10.0.29.185/30
+end
+
+configure terminal
+interface eth0.4
+ip address 10.0.29.182/30
+end
+
+
+configure terminal
+router rip
+redistribute connected
+network eth0.2
+network eth0.3
+network eth0.4
+exit
+
+
+R4:
+
+
+configure terminal
+interface eth0.2
+ip address 10.0.29.190/30
+end
+
+configure terminal
+interface eth0.1
+ip address 10.0.0.29/24
+end
+
+configure terminal
+router rip
+redistribute connected
+network eth0.1
+network eth0.2
+exit
+
+R100:
+
+conf t
+ip route 10.0.29.0 255.255.255.0 10.0.0.29
+end
+
+
+
+
+
+hstofi1:
+ip addr show
+sudo ip addr flush dev eth1
+
+sudo ip addr add 10.0.29.2/25 dev eth1
+ip addr show dev eth1
+
+sudo ip route add default via 10.0.29.1 dev eth1
+
+
+
+
+hstofi2:
+ip addr show
+sudo ip addr flush dev eth1
+
+sudo ip addr add 10.0.29.130/27 dev eth1
+ip addr show dev eth1
+
+sudo ip route add default via 10.0.29.129 dev eth1
+
+pa tirar enlace:
+sudo ip link set down dev R1_R3_br
+

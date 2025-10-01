@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background-image: url("../images/regalo1.jpeg");
+}
+h1{
+    font-size: 10vh;
+    margin-bottom: 1%;
+}
+
+main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+   
+}
+
+#juego{
+    border: 2px solid black;
+    width: 70%;
+    height: 70%;
+    position: relative;
+    background-image: url("../images/CTC.jpeg");
+    overflow: hidden;
+    
+}
+
+#circulo {
+    background-image: url("../images/clickregalos.png");    
+    display: none;
+    position: absolute;
+    top: 40%;
+    left: 39%;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: left 0.5s linear, top 0.5s linear;
+    background-size: cover;
+    background-position: center;
+}
+#boton_inicio{
+    display: flex;
+}
+#boton_reset{
+    display: none;
+}
+.juego_marcadores{
+    font-size: 50px;
+}
+
+
+.botones {
+    display: flex;
+    justify-content: space-between;
+    width: 70%;
+    padding: 20px;
+}
+
+
+
+#boton_inicio, #boton_cerrar, #boton_reset {
+    width: 48%;
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}

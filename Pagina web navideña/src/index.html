@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <script src="script/index.js" async></script>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Práctica 1 Interfaces</title>
+        <link rel="stylesheet" href="style/index.css">
+    </head>
+    <body>
+
+        <div id="Primera" class="Pagina">
+        <nav>
+            <img src="images/logo.png" id="logo" alt="logo santa">
+            <a href="#Primera" class="navtext">Home</a>
+            <a href="#Segunda" class="navtext">Papá Noel</a>
+            <a href="#Tercera" class="navtext">Envía tu carta</a>
+            <a href="juega.html" class="navtext">¡Juega!</a>
+            <a href="catalogo.html" class="navtext">Tienda</a>
+            <button onclick="mostrar_ocultar('pop_up_inicio', 'flex');mostrar_ocultar('pop_up_registro', 'none')" class="boton">Sign in</button>
+            <button onclick="mostrar_ocultar('pop_up_registro', 'flex');mostrar_ocultar('pop_up_inicio', 'none')" class="boton">Register</button>
+            <img src="images/perfil_nino.png" alt="Perfil_niño" id="perfil_niño">
+            <img src="images/adulto-pfp.png" alt="Perfil_adulto" id="perfil_adulto">
+
+        </nav>
+
+            <h1 id="title">Sigue a Papá Noel</h1>
+            <div class="title2" id="contador"></div>
+        </div>
+
+        <div id="pop_up_registro">
+            <h2>Registro</h2>
+            <form id = "formulario1" class="formulario">
+
+                <div>
+                <label for="Nombre">Nombre de usuario: <br></label>
+                <input type="text" name="Nombre" id="Nombre" class="cajas_cuestionario" ><br>
+                </div>
+
+                <div>
+                <label for="Contraseña1">Contraseña: <br></label>
+                <input type="password" name="Contraseña1" id="Contraseña1" class="cajas_cuestionario"><br>
+                </div>
+
+                <div>
+                <label for="Contraseña2">Repetir contraseña: <br></label>
+                <input type="password" name="Contraseña2" id="Contraseña2" class="cajas_cuestionario"><br>
+                </div>
+
+                <div>
+                <label for="Correo">Correo electrónico: <br></label>
+                <input type="email" name="Correo" id="Correo" class="cajas_cuestionario"><br>
+                </div>
+
+                <div>
+                <label for="Ciudad">Ciudad: <br></label>
+                <input type="text" name="Ciudad"  id="Ciudad" class="cajas_cuestionario"><br>
+                </div>
+
+                <div>
+                <label for="Pais">Pais: <br></label>
+                <input type="text" name="Pais" id="Pais" class="cajas_cuestionario"><br>
+                </div>
+
+                <div>
+                <label for="Genero">Género: <br></label>
+                <select name="Genero" id = "Genero">
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Otro">Otro</option>
+                    <option value="No" selected>Prefiero no decirlo</option>
+                </select><br><br>
+                </div>
+
+                <div>
+                    <label for="Tipo_usuario">Tipo de usuario: <br></label>
+                    <select name="Tipo_usuario" id = "Tipo_usuario">
+                        <option value="Adulto">Adulto</option>
+                        <option value="Niño" selected>Niño</option>
+                    </select><br><br>
+                </div>
+
+                <div>
+                <label for="Hijos">¿Cuántos hijos / hijas tienes?: <br></label>
+                <input type="number" min="0" name="Hijos" id="Hijos" class="cajas_cuestionario" onchange="mostrarCamposHijos('formulario1', 'camposHijos')" ><br><br>
+                </div>
+
+                <div id="camposHijos"></div>
+
+                <input class="submit" type="submit" value="Aceptar" onclick="recogerDatos('formulario1')">
+                <input class="submit" type="reset" value="Limpiar" onclick="confirmar()">
+                <button onclick="confirmar( mostrar_ocultar, 'pop_up_registro', 'none')" class="cancelar">Cancelar</button>
+            </form>
+        </div>
+
+        <div id="pop_up_inicio">
+            <h1>Inicio de sesión</h1>
+            <form id = "formulario2" class="formulario">
+                <div>
+                <label for="Nombre_inicio">Nombre de usuario:<br> </label>
+                <input type="text" name="Nombre_inicio" id="Nombre_inicio" class="cajas_cuestionario"><br>
+                </div>
+                <div>
+                <label for="Contraseña1_inicio">Contraseña: <br></label>
+                <input type="password" name="Contraseña1_inicio" id="Contraseña1_inicio" class="cajas_cuestionario"><br>
+                </div>
+                <input class="submit" type="submit" value="Entrar" onclick="inicioSesion()">
+                <button onclick="mostrar_ocultar('pop_up_inicio', 'none')" class="cancelar">Cancelar</button>
+            </form>
+        </div>
+
+        <div id="pop_up_menu">
+            <button onclick="cambiar_datos();mostrar_ocultar('pop_up_menu', 'none'); mostrar_ocultar('pop_up_cartas', 'none')" class="boton_menu">Mi perfil</button>
+            <button onclick="colocar_cartas();mostrar_ocultar('pop_up_menu', 'none'); mostrar_ocultar('pop_up_datos', 'none')" class="boton_menu">Mis cartas</button>
+            <button onclick="confirmar(cerrarSesion)" class="boton_menu">Cerrar Sesion</button>
+
+        </div>
+
+        <div id="pop_up_datos"></div>
+
+        <div id="pop_up_cartas">
+            <h2>Mis Cartas</h2>
+            <div id="container_drag" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+            <button onclick="mostrar_ocultar('pop_up_cartas', 'none')" id = "boton_drag" >Cerrar</button>
+        </div>
+
+
+
+    <section class="Pagina" id="Segunda">
+        <h3 class="Titulos">Papá Noel</h3>
+        <div id="contenido2">
+        <aside id="main_papa"><img src="./images/santa.jpg" id="papafoto" alt="santafoto"></aside>
+
+        <aside id="aside_papa">
+            <p id="descripcion">¿Quién es Papá Noel?<p>
+            <p id="papa_descripcion">Papá Noel es el señor de barba blanca que trae regalos a los niños en la noche de Navidad.
+                Vive en el Polo Norte junto a sus duendes, que lo ayudan a fabricar los juguetes que entrega
+                en su mágico trineo tirado por renos voladores. Con su característico traje rojo y su gran saco
+                de regalos, Papá Noel entra a las casas por la chimenea y deja sorpresas bajo el árbol de Navidad.
+                Le encanta recibir galletas y leche que los niños dejan para él la noche del 24 de diciembre.
+                ¡Siempre está pendiente de quiénes han sido buenos durante el año!</p>
+        </aside>
+        </div>
+    </section>
+
+    <section class="Pagina" id="Tercera">
+        <h3 class="Titulos">Envía tu carta</h3>
+        <form>
+            <div class="containerform">
+                <div class="separacion">
+                    <label for="Nombre_carta">Nombre:<br> </label>
+                    <input type="text" name="Nombre_carta" id="Nombre_carta">
+                </div>
+                <div class="separacion">
+                    <label for="Correo_carta">Correo: <br></label>
+                    <input type="email" name="Correo_carta" id="Correo_carta">
+                </div>
+                <div class="separacion">
+                    <label for="Ciudad_carta">Ciudad: <br></label>
+                    <input type="text" name="Ciudad_carta" id="Ciudad_carta">
+                </div>
+                <div class="separacion">
+                    <label for="Pais_carta">Pais: <br></label>
+                    <input type="text" name="Pais_carta" id="Pais_carta">
+                </div>
+            </div>
+            <div id="cartatexto">
+            <label for="Carta_carta">Carta para Papa Noel: <br></label>
+            <input type="text" name="Carta_carta" id="Carta_carta">
+            </div>
+            <input type="reset" id="Envia" value="Envía" onclick="enviarCarta()">
+        </form>
+    </section>
+
+    <footer>
+
+        <div class="Iconos-redes">
+            <a href="https://x.com/" target="_blank">
+                <img src="images/twitter.png" alt="Twitter">
+            </a>
+
+            <a href="https://www.youtube.com/">
+                <img src="images/youtube.png" alt="Youtube">
+            </a>
+
+            <a href="https://www.instagram.com/">
+                <img src="images/instagram.png" alt="Instagram">
+            </a>
+
+            <a href="https://www.linkedin.com/">
+                <img src="images/linkedin.png" alt="Linkedin">
+            </a>
+
+        </div>
+
+        <div class="Lista-links">
+            <h4>Enlaces útiles: </h4>
+            <ul>
+                <li><a href="https://x.com/">Twitter</a></li>
+                <li><a href="https://www.youtube.com/">Youtube</a></li>
+                <li><a href="https://www.instagram.com/">Instagram</a></li>
+                <li><a href="https://www.linkedin.com/">Linkedin</a></li>
+                <li><a href="politica_privacidad.txt">Política de privacidad</a></li>
+
+                
+            </ul>
+        </div>
+    </footer>
+
+</body>

@@ -1,0 +1,438 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    overflow-x: hidden;
+}
+
+
+.Pagina{
+    width: 100%;
+    min-height: 100vh;
+}
+
+#Catalogo{
+    margin: 0;
+    background-image: url(../images/fondo_carrito.jpeg);
+    background-size:auto;
+    color: rgb(0, 0, 0);
+}
+
+.cajainicio{
+    display: flex;
+    justify-content: space-between;
+    margin-left: 5%;
+    margin-right: 5%;
+    flex-direction: row;
+    align-items: center;
+}
+
+#botonCarrito {
+    background-color: #545556;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    
+}
+
+#botonCarrito:hover {
+    background-color: #212224;
+}
+
+
+#popupCarrito {
+    display:none ;
+    position: fixed;
+    top: 0;
+    right: 0;
+    max-width: 50vh;
+    width: auto; 
+    background: linear-gradient(135deg, #f34242, #ffe5e5);
+    border-left: 2px solid #ccc;
+    padding: 20px;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease-in-out;
+    z-index: 1001;
+    overflow-y: auto;
+    max-height: 90vh;
+}
+.cajaContenidoCarrito {
+    display: flex;
+    width: 90%;
+    height: 15%;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.botonSumaResta{
+    color: rgb(130, 23, 23); 
+    background-color: #ffffff;
+    border: none; 
+    border-radius: 50%; 
+    width: 30px; 
+    height: 30px; 
+    font-size: 18px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer; 
+    transition: background-color 0.3s ease;
+}
+
+.botonSumaResta:hover {
+    background-color: #d16060; 
+}
+
+.botonRealizarPedido {
+    display: inline-block;
+    background-color: #ce2d2d;
+    color: white;
+    padding: 15px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.botonRealizarPedido:hover {
+    background-color: #882121;
+}
+
+.filter {
+    font-size:5vh;
+    text-align: center;
+    margin: 20px 0;
+}
+.filter h2 {
+    font-size: 20%;
+}
+
+.galeriaJuguetes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.producto {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.producto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.producto img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.producto img:hover {
+    transform: scale(1.1);
+}
+
+.precio{
+    display: flex;
+}
+
+/* popup de cada juguete */
+.popupJuguete {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.cajaContenidoJuguete {
+    display: flex;
+    width: 90%;
+    height: 90%;
+    background-color: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.popupImagen {
+    width: 50%;
+    height: 100%;
+    object-fit:contain;
+}
+
+.cajaTexto {
+    width: 50%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cajaTexto h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.cajaTexto p {
+    font-size: 1.5rem;
+    color: #000000;
+}
+
+.botonAñadirCarrito {
+    display: inline-block;
+    background-color: #28a745;
+    color: white;
+    padding: 15px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.botonAñadirCarrito:hover {
+    background-color: #218838;
+}
+
+.botonCerrar {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #000000;
+    cursor: pointer;
+}
+
+.botonCerrar:hover {
+    color: red;
+}
+
+
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+select {
+    padding: 10px;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.navtext{
+    padding-inline: 1%;
+    padding-top: 0.25%;
+    vertical-align: middle;
+    font-size: 140%;
+    margin-top: 3%;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    border-radius: 1rem;
+}
+
+.boton{
+    padding: 0.5%;
+    vertical-align: middle;
+    padding-inline: 2%;
+    border-radius: 1rem;
+    margin-top: 3%;
+}
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 2%;
+    background-color: rgba(218, 98, 18, 0.637);
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+
+nav a:hover{
+    background-color: lightgray;
+}
+
+nav img{
+    margin-top: 2rem;
+    margin-left: 2rem;
+}
+
+#logo{
+    padding-right: 10% ;
+    height: 50px;
+    width: auto;
+}
+
+#perfil_adulto{
+    display: none;
+    padding-right: 3% ;
+    height: 50px;
+    width: auto;
+}
+
+#perfil_niño{
+    display: none;
+    padding-right: 3% ;
+    height: 50px;
+    width: auto;
+}
+
+.Titulos{
+    margin-top: 0;
+    padding: 2rem;
+    font-size: 4rem;
+    margin-bottom: 0;
+    font-family: 'Brush Script MT', 'Times New Roman', 'Arial';
+
+}
+
+#Experiencias {
+    margin: 0;
+    background-image: url("../images/fondo_experiencias.jpg");
+    background-size: cover;
+    color: rgb(87, 98, 47);
+    text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000,
+                 1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;
+}
+
+.experiencia-contenedor {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Dos tarjetas por fila */
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.tarjeta-experiencia {
+    display: flex;
+    flex-direction: column; /* Orden para pantallas más pequeñas */
+    align-items: center;
+    background-color: #caf7ca;
+    border-radius: 20px;
+    padding: 20px;
+    max-width: 100%;
+    height: auto;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.texto-experiencia {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.tarjeta-experiencia img {
+    width: 80%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Media query para pantallas pequeñas */
+
+
+
+@media only screen and (max-width: 768px) {
+    /*para tablets*/
+    nav {
+        flex-direction: column; /* Cambia el menú a diseño vertical */
+        text-align: center; /* Alinea los enlaces al centro */
+    }
+    
+    nav img { /* Estilo de la imagen de la barra de navegación */
+        margin-bottom: 10px;
+    }
+    
+    
+    #logo{
+        display: none;
+    }
+    
+    #perfil_adulto{
+        display: none;
+        padding-right: 3% ;
+        height: auto;
+        width: 10%;
+        margin-left: 45%;
+    }
+    
+    #perfil_niño{
+        display: none;
+        padding-right: 3% ;
+        height: auto;
+        width: 10%;
+        margin-left: 45%;
+    }
+   
+    .experiencia-contenedor {
+        grid-template-columns: repeat(2, minmax(200px, 1fr)); /* Ajusta las columnas */
+    }
+
+    .tarjeta-experiencia {
+        padding: 15px;
+    }
+
+    .texto-experiencia {
+        font-size: 1.8rem;
+    }
+
+    .tarjeta-experiencia img {
+        width: 70%; /* Imagen más pequeña */
+    }
+
+}
+
+@media (max-width: 600px) {
+    .experiencia-contenedor {
+        grid-template-columns: 1fr; /* Una tarjeta por fila */
+    }
+
+    .tarjeta-experiencia {
+        padding: 10px;
+    }
+
+    .texto-experiencia {
+        font-size: 1.5rem;
+    }
+
+    .tarjeta-experiencia img {
+        width: 60%; /* Imagen aún más pequeña */
+    }
+}

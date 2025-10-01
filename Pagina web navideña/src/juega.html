@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="script/juega.js" async></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juega</title>
+    <link rel="stylesheet" href="style/juega.css">
+</head>
+<body>
+    <div id="Juegos" class="Pagina">
+        <nav>
+            <img src="images/logo.png" id="logo" alt="logo santa">
+            <a href="index.html" class="navtext">Home</a>
+            <a href="#Juegos" class="navtext">Juegos</a>
+            <a href="#Pizarra_interactiva" class="navtext">Pizarra</a>
+            <a href="#Karaoke" class="navtext">Karaoke</a>
+            <a href="catalogo.html" class="navtext">Tienda</a>
+            <button onclick="redirigir()" class="boton">Sign in</button>
+            <button onclick="redirigir()" class="boton">Register</button>
+            <img src="images/perfil_nino.png" alt="Perfil_niño" id="perfil_niño">
+            <img src="images/adulto-pfp.png" alt="Perfil_adulto" id="perfil_adulto">
+                    
+        </nav>
+
+    
+            
+        <h1 class="Titulos">JUEGOS</h1>
+        <div class="fila">
+            <div class="columna">
+                <img alt="juego 1" src="images/click-circle.jpg"  id="CTC">
+                <img alt="juego 2" src="images/brawl-stars1.jpg">
+            </div>
+    
+            <div class="columna">
+                <img alt="juego 3" src="images/pong.png"  id="pong">
+                <img alt="juego 4" src="images/hungry-shark.jpg">
+            </div>
+    
+            <div class="columna">
+                <img alt="juego 5" src="images/free-fire.jpg">
+                <img alt="juego 6" src="images/call-of-duty-mobile.jpg">
+            </div>
+    
+            <div class="columna">
+                <img alt="juego 7" src="images/fallout-shelter.jpg">
+                <img alt="juego 8" src="images/efootball-pes.jpg">
+            </div>
+        </div>
+    </div>
+
+    <div id="Pizarra_interactiva" class="Pagina">
+        <h1 class="Titulos">PIZARRA INTERACTIVA</h1>
+
+        <div class="pizarra-container">
+            <canvas id="pizarra"></canvas>
+        </div>
+            
+
+    </div>
+
+    <div id="Karaoke" class="Pagina">
+        <h1 class="Titulo">🎤 Karaoke Navideño 🎶</h1>
+    
+        <!-- Barra de búsqueda -->
+        <div id="barra-canciones"> <!-- Contenedor de la barra de búsqueda -->
+            <label for="buscador"><b>Buscador:</b></label>
+            <input id="buscador"  name="buscador"  type="text" placeholder="Busca una canción..." onkeyup="buscarCancion()">
+        </div>
+    
+        <!-- Contenedor de cuadrícula -->
+        <div id="video-grid">
+            <!-- Video 1 -->
+            <div class="video-item">
+                <h2 class="video-title">All I Want For Christmas Is You</h2>
+                <video class="video-player" controls>
+                    <source src="videos/all_i_want_for_christmas_is_you.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 2 -->
+            <div class="video-item">
+                <h2 class="video-title">Baby Please Come Home</h2>
+                <video class="video-player" controls>
+                    <source src="videos/baby_please_come_home.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 3 -->
+            <div class="video-item">
+                <h2 class="video-title">Have Yourself A Merry Little Christmas</h2>
+                <video class="video-player" controls>
+                    <source src="videos/have_yourself_a_merry_little_christmas.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 4 -->
+            <div class="video-item">
+                <h2 class="video-title">Holly Jolly Christmas</h2>
+                <video class="video-player" controls>
+                    <source src="videos/holly_jolly_christmas.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 5 -->
+            <div class="video-item">
+                <h2 class="video-title">It's Beginning To Look A Lot Like Christmas</h2>
+                <video class="video-player" controls>
+                    <source src="videos/its_beginning_to_look_a_lot_like_christmas.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 6 -->
+            <div class="video-item">
+                <h2 class="video-title">Jingle Bell Rock</h2>
+                <video class="video-player" controls>
+                    <source src="videos/jingle_bell_rock.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 7 -->
+            <div class="video-item">
+                <h2 class="video-title">Let It Snow</h2>
+                <video class="video-player" controls>
+                    <source src="videos/let_it_snow.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 8 -->
+            <div class="video-item">
+                <h2 class="video-title">Santa Claus Is Coming To Town</h2>
+                <video class="video-player" controls>
+                    <source src="videos/santa_claus_is_coming_to_town.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 9 -->
+            <div class="video-item">
+                <h2 class="video-title">White Christmas</h2>
+                <video class="video-player" controls>
+                    <source src="videos/white_christmas.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+            <!-- Video 10 -->
+            <div class="video-item">
+                <h2 class="video-title">Winter Wonderland</h2>
+                <video class="video-player" controls>
+                    <source src="videos/winter_wonderland.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+    
+            <!-- Video 11 -->
+            <div class="video-item">
+                <h2 class="video-title">Last Christmas - Wham!</h2>
+                <video class="video-player" controls>
+                    <source src="videos/last_christmas.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+    
+            <!-- Video 12 -->
+            <div class="video-item">
+                <h2 class="video-title">Mis Deseos / Feliz Navidad</h2>
+                <video class="video-player" controls>
+                    <source src="videos/mis_deseos_feliz_navidad.mp4" type="video/mp4">
+    
+                </video>
+            </div>
+        </div> <!-- Final de la cuadrícula de videos -->
+    
+        <!-- Mensaje dinámico cuando no hay resultados -->
+        <!-- style="display: none;" es para que el mensaje no se vea al inicio -->
+        <div id="no-result-message" style="display: none;">No se encontraron canciones con ese término.</div>
+    </div> <!-- Final del contenedor principal -->
+        
+</body>

@@ -1,0 +1,626 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: white
+
+}
+/*Navegador*/
+
+nav{
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 2%;
+    background-color: rgba(218, 98, 18, 0.637);
+    margin: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+nav a:hover{
+    background-color: lightgray;
+}
+
+nav img{
+    margin-top: 2rem;
+    margin-left: 2rem;
+}
+
+#logo{
+    padding-right: 10% ;
+    height: 50px;
+    width: auto;
+}
+
+#perfil_adulto{
+    display: none;
+    padding-right: 3% ;
+    height: 50px;
+    width: auto;
+}
+
+#perfil_niño{
+    display: none;
+    padding-right: 3% ;
+    height: 50px;
+    width: auto;
+}
+
+.navtext{
+    padding-inline: 1%;
+    padding-top: 0.25%;
+    vertical-align: middle;
+    font-size: 140%;
+    margin-top: 3%;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    border-radius: 1rem;
+}
+
+/*Primera pagina*/
+
+.Pagina{
+    width: 100%;
+    min-height: 100vh;
+}
+
+.Titulos{
+    margin-top: 0;
+    margin-left: 4rem;
+    padding: 2rem;
+    font-size: 4rem;
+    margin-bottom: 0;
+    font-family: 'Brush Script MT', 'Times New Roman', 'Arial';
+
+}
+
+#Primera{
+    font-family: 'Brush Script MT', cursive,'Times New Roman','Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Arial';
+    
+    background-image: url("../images/casa.jpg");
+    background-size: cover;
+    
+    margin: 0;
+    text-align: center;
+    background-color: black;
+
+}
+#title{
+    margin-top: 0;
+    padding-top: 10%;
+    color: rgb(247, 53, 53);
+    font-size: 7rem;
+    text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000,
+             1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;
+}
+
+.title2{
+    color:yellowgreen;
+    font-size: 4rem;
+    border-radius: 1rem;
+    text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000,
+             1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;
+}
+
+.boton{
+    display: flex;
+    padding: 0.5%;
+    vertical-align: middle;
+    padding-inline: 2%;
+    border-radius: 1rem;
+    margin-top: 3%;
+}
+
+
+.boton_menu{
+    margin: 7px;
+    background-color: rgb(233, 204, 173);
+    color: rgb(27, 10, 10);
+    padding: 10%;
+
+}
+#boton_drag{
+
+    padding: 20px 40px;
+    font-size: 16px;
+    background-color: rgb(149, 14, 14);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+
+  
+#pop_up_menu{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 12%;
+    left: 80%;
+    background-image: url("../images/fondo_registro.jpg");
+    padding: 10px;
+    border: 2px solid #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+#pop_up_cartas{
+    display: none ;
+    flex-direction: column;
+    position: absolute;
+    background-image: url("../images/regalo1.jpeg");
+    left: 10%;
+    top: 20%;
+    width: 80%;
+    overflow-y: auto;
+    max-height: 80vh;
+
+
+}
+
+#pop_up_cartas h3{
+    color:rgb(41, 5, 35);
+    font-size: 3rem;
+    border-radius: 1rem;
+    margin-left: 5%;
+}
+
+.carta_pop{
+    background-image: url("../images/carta.jpeg");
+    background-size: cover;
+
+    background-repeat: no-repeat;
+    border: 1px solid black;
+    padding: 1.5rem;
+    margin: 1rem;
+
+    font-family:'Times New Roman', 'Arial';
+
+}
+
+
+#pop_up_registro{
+    color: white;
+    display: none;
+    flex-direction: column;
+    font-size: 2rem;
+    position: absolute;
+    margin-top: -40%;
+    left: 37.5%;
+    padding: 20px;
+    border: 2px solid #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 25%; 
+    background-image: url("../images/fondo_registro.jpg");
+    overflow-y: auto;
+    max-height: 80vh;
+
+}
+
+#pop_up_inicio{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    width: 20%;
+    padding: 20px;
+    border: 2px solid #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    color: white;
+    background-image: url("../images/fondo_registro.jpg");
+}
+
+#pop_up_datos{
+    display: none;
+    flex-direction: column;
+    font-size: 2rem;
+    position: absolute;
+    margin-top: -40%;
+    left: 37.5%;
+    padding: 20px;
+    border: 2px solid #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    width: 25%; 
+    color: white;
+    background-image: url("../images/fondo_registro.jpg");
+    overflow-y: auto;
+    max-height: 80vh;
+
+}
+
+.formulario{
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    margin-top: 20px;
+    width: 100%;
+    font-family: 'Times New Roman', 'Arial';
+    
+
+}
+
+.submit{
+    padding: 0.5%;
+    vertical-align: middle;
+    border-radius: 1rem;
+    margin-top: 3%;
+    max-width: 50%;
+    margin-left: 20%;
+    font-size: 70%;
+}
+
+.btn-submit
+    {border: none;
+    padding: 14px;
+    font-weight: 800}
+.error
+  {background: #FF4C4C;
+  padding: 10px;
+  border-radius: 7px}
+.correcto
+  {background: #81C081;
+  padding: 10px;
+  border-radius: 7px}
+.info p
+  {color: #ccc;
+  font-size: 12px;
+  text-align: right}
+
+.cajas_cuestionario{
+    width: 75%;
+    padding-bottom: 5%;
+    margin-bottom: 2%;
+    border-radius: 1rem;
+    padding: 1rem;
+    height: 0.3vh;
+}
+
+#Genero{
+    width: 50%;
+    height: 5vh;
+}
+
+
+#Tipo_usuario{
+    width: 50%;
+    height: 5vh;
+}
+
+.cancelar{
+    vertical-align: middle;
+    border-radius: 1rem;
+    margin-top: 3%;
+    font-size: 70%;
+    max-width: 50%;
+    margin-left: 20%;
+    
+}
+
+
+
+
+
+
+
+
+
+#Segunda{
+    font-family: 'Brush Script MT', 'Times New Roman', 'Arial';
+    background-color: red;
+    width: 100%;
+    min-height: 100vh;
+    background-repeat: no-repeat;
+    background-size: cover;
+    color:  rgb(255, 255, 255);
+    text-shadow: 2px 0 #000000, -2px 0 #000, 0 2px #000, 0 -2px #000,
+             1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;
+}
+
+#contenido2{
+    display: flex;
+    width: 100%;
+}
+
+#main_papa{
+    float: left;
+    margin-left: 5%;
+    width: 20%;
+}
+
+#aside_papa{ 
+    margin-left: 3%;
+    margin-top: -5%;
+    margin-right: 7%;
+    float: right;
+    font-size: 3rem;
+    width: 65%;
+    
+}
+
+#papafoto{
+    height: auto;
+    width:100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+#Tercera{
+    color: whitesmoke;
+    text-shadow: 2px 0 #000000, -2px 0 #000, 0 2px #000, 0 -2px #000,
+             1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;
+    background-image: url("../images/regalo.jpg");
+    background-size: cover;
+    font-family: 'Times New Roman', 'Arial';
+    background-color: black;
+
+}
+
+.containerform{
+    display: grid ;
+    grid-template-columns: repeat(2, 1fr);
+    font-size: 2rem;
+}
+
+#Nombre_carta,#Ciudad_carta,#Correo_carta,#Pais_carta{
+    width: 80%;
+    padding-bottom: 5%;
+    margin-top: 3%;
+    border-radius: 1rem;
+    padding: 1rem;
+    
+}
+
+.separacion{
+    font-weight: bold;
+    margin-left: 10%;
+    margin-bottom: 3%;
+    font-size: larger;
+}
+
+
+#cartatexto{
+    font-weight: bold;
+    margin-left: 5%;
+    font-size: 2rem;
+
+}
+
+#Carta_carta{
+    width: 90%;
+    font-size: medium;
+    padding: 1%;
+    padding-bottom: 5%;
+    margin-top: 3%;
+    border-radius: 1rem;
+}
+
+#Envia{
+    margin-top: 3%;
+    text-align:center;
+    font-size: larger;
+    padding: 1rem;
+    padding-inline: 7%;
+    margin-left:40%;
+    border-radius: 1rem;
+    
+}
+footer{
+    background-color: rgb(203, 194, 194);
+    border-top: 0.1rem solid black;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+
+.Iconos-redes{
+    display: flex;
+    margin: 0%;
+    margin-right: 0;
+    margin-bottom: 2%;
+    text-decoration: none;
+    width: 70%;
+}
+
+.Iconos-redes a {
+    margin: 3%;
+}
+
+.Iconos-redes img{
+    width: 4rem;
+    height: auto;
+}
+
+.Lista-links{
+    text-align: left;
+    width: 50%;
+}
+
+.Lista-links h4 {
+    margin-bottom: 1rem; 
+}
+
+.Lista-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.Lista-links ul li {
+    margin-bottom: 0.5rem; 
+}
+
+.Lista-links ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 1rem; 
+}
+
+.Lista-links ul li a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+@media only screen and (max-width: 768px) {
+    /*para tablets*/
+    body {
+      background-color: lightblue;
+    }
+    .Titulos{
+        display: flex;
+        justify-content: center;
+        margin: 0px;
+    }
+    nav{
+        display: flex;
+        flex-direction: column;
+        float: right;
+    }
+    .navtext{
+        vertical-align: middle;
+        font-size: 1.5rem;
+        margin-top: 0px;
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+    }
+    #logo{
+        height: 50px;
+        width: auto;
+        padding-right: 10rem;
+        }
+    #Segunda{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+    }
+    #aside_papa{
+        width: 95%;
+        font-size: 2rem;
+        margin-top: 5px;
+        margin-left: 2.5%;
+        margin-right: 2.5%;
+    }
+    #main_papa{
+        width: 100%;
+        float: none;
+        margin-left: 0px;
+        display: flex;
+        justify-content: center;
+    }
+    #papafoto{
+        height: auto;
+        width: 50%;
+    }
+    #descripcion{
+        display: flex;
+        justify-content: center;
+    }
+
+    #contenido2{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+
+    .containercartas{
+        display: grid ;
+        grid-template-columns: repeat(2, 1fr);
+    
+    }
+    
+    .carta{
+        background-image: url("../images/carta.jpeg");
+        background-size: cover;
+        
+    
+        background-repeat: no-repeat;
+        border: 1px solid black;
+        padding: 1.5rem;
+        margin: 1rem;
+    
+        font-family:'Times New Roman', 'Arial';
+    }
+}
+
+
+@media only screen and (max-width: 600px) {
+    /*para móviles*/
+    body {
+      background-color: lightblue;
+      
+    }
+
+    #title{
+        margin-top: 0;
+        padding-top: 10%;
+        color: rgb(247, 53, 53);
+        font-size: 5rem;
+    }
+    
+    .carta{
+        background-image: url("../images/carta.jpeg");
+        background-size: cover;
+        
+    
+        background-repeat: no-repeat;
+        border: 1px solid black;
+        padding: 1.5rem;
+        margin: 1rem;
+    
+        font-family:'Times New Roman', 'Arial';
+    }
+
+    .containercartas{
+        display: grid ;
+        grid-template-columns: repeat(1, 1fr);
+
+    }
+
+    .containerform{
+        display: grid ;
+        grid-template-columns: repeat(1, 1fr);
+        font-size: 2rem;
+    }
+
+    #selector{
+        width: 15%;
+        margin-left: 5%;
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        float: left;
+        gap: 1rem;
+        font-size: 2rem;
+    
+    }
+    #juegocontenido{
+        padding: 0;
+        width: 65%;
+        height: 75vh;
+        display: flex;
+        justify-content: center;
+        float: right;
+        
+    }
+    .Lista-links{
+        display: none;
+    }
+}
+

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="script/CTC.js" async></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click the circle</title>
+    <link rel="stylesheet" href="style/CTC.css">
+</head>
+<body>
+
+    <main>
+        <h1>Click the circle</h1>
+        <div id="juego">
+            <div id="circulo"></div>
+
+            <div id="marcador" class = "juego_marcadores">Puntos: 0</div><br>
+            <div id="contador_juego" class = "juego_marcadores">Segundos Restantes: 90</div><br>
+
+        </div>
+        <div class="botones">
+            <button onclick="cuentaRegresiva(); mostrar_ocultar('circulo', 'flex');mostrar_ocultar('boton_inicio', 'none');mostrar_ocultar('boton_reset', 'flex')" id = "boton_inicio">Empezar Juego</button><br>
+            <button onclick="reset_contador();reset_marcador();mostrar_ocultar('boton_inicio', 'flex');mostrar_ocultar('boton_reset', 'none')"  id ="boton_reset">Reset</button>
+            <button id="boton_cerrar">Cerrar Ventana</button>
+        </div>
+    </main>
+
+</body>

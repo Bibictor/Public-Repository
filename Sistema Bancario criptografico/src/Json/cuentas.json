@@ -1,0 +1,16 @@
+[
+  {
+    "nombre_usr": "sergio",
+    "cantidad": "vtSt6Tx7g63UtGWx2K3vpGQ=",
+    "nonce_cantidad": "HQFDUQI18md4NdZG",
+    "firma": "Ne1tlIn51j0GoZmuYNeym27JIK4StW3CHD+iz0gBmS4H1Qn+WoG0ouEL0pUYQkcw15jj19C9COHigOQyUUdZ34PqV99y/dXvOOfIe9B0/RbcQlxfKDAEEjw1ACZxAe97Q71XDF+de3JEEBaSpkSQ/PEJPFdk8ypoxpqwTKN2ixnI1bkQktfRVegglefxMirZSRTh2Ot2gznfzYfujaWp3o1y/THT1SSHoyIK8CKaJr5ihMDkX2LK01YzKA5RoAYVUKRa/IJc/4OMNuIlT2nIIIBp75bzSfNyJHxJNjGCQqQumNOisCcEWEHWCAdQDqid8LSBMCEM8V4hmybBdwYAMA==",
+    "mensaje": "Cuenta_nueva"
+  },
+  {
+    "nombre_usr": "sancho",
+    "cantidad": "oIpqwbCgzGzxscNwSwrDVWwY",
+    "nonce_cantidad": "ncnlxVnmrukQs+VW",
+    "firma": "vzsiTozzokqmT5tQGLirHxTu7i9x8j3RQlJ9mzhBd6prRyGvEewk4dEwOdymXzXQ8Q2uyAeFgtHOLQ1/VYltbOTSAjSBib0i1O2Q9KASrgKh1Qk2ebX5xXAAe4m2j59u+GXXogvEOZoNFi44cdXhQp0Qh8NwQ3uEn7Qm1WuW7MKqAOVkfA/AVTmOcQgcJIaYJwnUP6SVSjI9QNpwNlU3WBpq95Zi9n4T9OOuddPesAk737VG9HtVx9POZDxURCnEO13Ic1aD4HRsVvIv5NtvNbFmmwM4n/97dD3VZdCMQunH1tTQ4rVJVgXZa8aSkbYLyo8ChQZXeQmS8qL1xCHdOw==",
+    "mensaje": "Ingresar:sancho:30:90"
+  }
+]

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script src="script/catalogo.js" async></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica 1 Interfaces</title>
+    <link rel="stylesheet" href="style/catalogo.css">
+</head>
+<body>
+
+    <div id="Catalogo" class="Pagina">
+        <nav>
+            <img src="images/logo.png" id="logo" alt="logo santa">
+            <a href="index.html" class="navtext">Home</a>
+            <a href="#Catalogo" class="navtext">Catalogo</a>
+            <a href="#Experiencias" class="navtext" id="nav_experiencias">Experiencias</a>
+            <a href="juega.html" class="navtext">Juega</a>
+            <button onclick="redirigir()" class="boton">Sign in</button>
+            <button onclick="redirigir()" class="boton">Register</button>
+            <img src="images/perfil_nino.png" alt="Perfil_niño" id="perfil_niño">
+            <img src="images/adulto-pfp.png" alt="Perfil_adulto" id="perfil_adulto">
+
+        </nav>
+
+
+        <div class="Pagina">
+            <h1 class="Titulos">Catalogo</h1>
+            <div class="cajainicio">
+
+                <div class="filter">
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" onchange="filtroProductos(event)">
+                        <option value="all">Todos</option>
+                        <option value="construccion">Construcción</option>
+                        <option value="muñecas">Muñecas y figuras</option>
+                        <option value="juguetes-peluche">Juguetes de Peluche</option>
+                        <option value="juguetes-electronicos">Ciencia y electrónica</option>
+                        <option value="juegos">Juegos de mesa</option>
+                    </select>
+                </div>
+
+                <button id="botonCarrito" onclick="abrirCarrito()">🛒 Ver Carrito</button>
+            </div>
+            <div id="popupCarrito"></div>
+            <section class="galeriaJuguetes">
+                <!-- Productos de Construcción -->
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_bobby.png" alt="LEGO de Dobby">
+                    <h2>LEGO Dobby</h2>
+                    <p class="precio">Precio: 120.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_flores.png" alt="LEGO flores silvestres">
+                    <h2>LEGO flores silvestres</h2>
+                    <p class="precio">Precio: 69.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_flores2.png" alt="LEGO flores ciruelo">
+                    <h2>LEGO flores de ciruelo</h2>
+                    <p class="precio">Precio: 69.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_arbol.png" alt="LEGO arbol de navidad">
+                    <h2>LEGO arbol de navidad</h2>
+                    <p class="precio">Precio: 111.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_R2-D2.png" alt="LEGO R2-D2">
+                    <h2>LEGO R2-D2</h2>
+                    <p class="precio">Precio: 172.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_GROOT.png" alt="LEGO GROOT">
+                    <h2>LEGO GROOT</h2>
+                    <p class="precio">Precio: 73.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_avatar.png" alt="LEGO Avatar">
+                    <h2>LEGO Avatar</h2>
+                    <p class="precio">Precio: 156.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_castillo.png" alt="LEGO castillo">
+                    <h2>LEGO castillo</h2>
+                    <p class="precio">Precio: 45.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_porche.png" alt="LEGO porche">
+                    <h2>LEGO porche</h2>
+                    <p class="precio">Precio: 181.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_minifiguras.png" alt="LEGO minifiguras">
+                    <h2>LEGO minifiguras</h2>
+                    <p class="precio">Precio: 7.99€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_harry.png" alt="LEGO Harry Potter">
+                    <h2>LEGO Harry Potter</h2>
+                    <p class="precio">Precio: 93.00€</p>
+                </div>
+                <div class="producto" data-categoria="construccion">
+                    <img src="images/lego_mario.png" alt="LEGO Super Mario">
+                    <h2>LEGO Super Mario</h2>
+                    <p class="precio">Precio: 59.00€</p>
+                </div>
+
+                <!-- Productos de Muñecas -->
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/playmobil_reyes.png" alt="playmobil_reyes">
+                    <h2>Playmobil Reyes magos</h2>
+                    <p class="precio">Precio: 20.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/playmobil_avion.png" alt="playmobil_avion">
+                    <h2>Playmobil avion</h2>
+                    <p class="precio">Precio: 39.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/playmobil_bomberos.png" alt="playmobil_bomberos">
+                    <h2>Playmobil bomberos</h2>
+                    <p class="precio">Precio: 27.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/playmobil_caravana.png" alt="playmobil_caravana">
+                    <h2>Playmobil caravana</h2>
+                    <p class="precio">Precio: 30.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/playmobil_escolar.png" alt="playmobil_escolar">
+                    <h2>Playmobil autobus escolar</h2>
+                    <p class="precio">Precio: 29.99€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/playmobil_policia.png" alt="playmobil_policia">
+                    <h2>Playmobil policia</h2>
+                    <p class="precio">Precio: 45.99€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/barbie_perro.png" alt="barbie_perro">
+                    <h2>Barbie con perro</h2>
+                    <p class="precio">Precio: 25.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/barbie_bailarina.png" alt="barbie_bailarina">
+                    <h2>Barbie bailarina</h2>
+                    <p class="precio">Precio: 34.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/barbie_boda.png" alt="barbie_boda">
+                    <h2>Barbie de boda</h2>
+                    <p class="precio">Precio: 27.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/barbie_dolls.png" alt="barbie_dolls">
+                    <h2>Barbie Dolls</h2>
+                    <p class="precio">Precio: 40.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/barbie_ken.png" alt="barbie_ken">
+                    <h2>Muñeco rubio</h2>
+                    <p class="precio">Precio: 25.00€</p>
+                </div>
+                <div class="producto" data-categoria="muñecas">
+                    <img src="images/barbie_sirena.png" alt="barbie_sirena">
+                    <h2>Barbie sirena</h2>
+                    <p class="precio">Precio: 22.00€</p>
+                </div>
+
+                <!-- Productos de Juguetes de Peluche -->
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_aguacate.png" alt="peluche_aguacate">
+                    <h2>Peluche de aguacate</h2>
+                    <p class="precio">Precio: 18.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_angel.png" alt="peluche_angel">
+                    <h2>Peluche de Angel</h2>
+                    <p class="precio">Precio: 15.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_conejo.png" alt="peluche_conejo">
+                    <h2>Peluche de conejo</h2>
+                    <p class="precio">Precio: 14.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_elmo.png" alt="peluche_elmo">
+                    <h2>Peluche de Elmo</h2>
+                    <p class="precio">Precio: 27.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_fresa.png" alt="peluche_fresa">
+                    <h2>Peluche de fresa</h2>
+                    <p class="precio">Precio: 12.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_furby.png" alt="peluche_furby">
+                    <h2>Peluche interactivo furby</h2>
+                    <p class="precio">Precio: 32.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_monobebe.png" alt="peluche_monobebe">
+                    <h2>Peluche de mono</h2>
+                    <p class="precio">Precio: 22.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_perro.png" alt="peluche_perro">
+                    <h2>Peluche de perro</h2>
+                    <p class="precio">Precio: 16.95€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_pinguino.png" alt="peluche_pinguino">
+                    <h2>Peluche de pinguino</h2>
+                    <p class="precio">Precio: 25.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_pollito.png" alt="peluche_pollito">
+                    <h2>Peluche de pollito</h2>
+                    <p class="precio">Precio: 17.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_spiderman.png" alt="peluche_spiderman">
+                    <h2>Peluche de spiderman</h2>
+                    <p class="precio">Precio: 39.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-peluche">
+                    <img src="images/peluche_stitch.png" alt="peluche_stitch">
+                    <h2>Peluche de stitch</h2>
+                    <p class="precio">Precio: 19.00€</p>
+                </div>
+
+                <!-- Productos Electrónicos -->
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_mesa.png" alt="ciencia_mesa">
+                    <h2>Mesa de mezclas</h2>
+                    <p class="precio">Precio: 69.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_reloj.png" alt="ciencia_reloj">
+                    <h2>Reloj intelligente Stitch</h2>
+                    <p class="precio">Precio: 54.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_cristales.png" alt="ciencia_cristales">
+                    <h2>Taller de geología</h2>
+                    <p class="precio">Precio: 24.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_globo.png" alt="ciencia_globo">
+                    <h2>Globo digital</h2>
+                    <p class="precio">Precio: 99.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_bateria.png" alt="ciencia_bateria">
+                    <h2>Bateria electróica</h2>
+                    <p class="precio">Precio: 89.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_microscopio.png" alt="ciencia_microscopio">
+                    <h2>Microscopio Smart</h2>
+                    <p class="precio">Precio: 39.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_karaoke.png" alt="ciencia_karaoke">
+                    <h2>Karaoke</h2>
+                    <p class="precio">Precio: 39.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_laboratorio.png" alt="ciencia_laboratorio">
+                    <h2>Laboratorio 110 experimentos</h2>
+                    <p class="precio">Precio: 24.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_pincel.png" alt="ciencia_pincel">
+                    <h2>Pincel magico</h2>
+                    <p class="precio">Precio: 32.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_invernadero.png" alt="ciencia_invernadero">
+                    <h2>Invernadero tecnológico</h2>
+                    <p class="precio">Precio: 34.99€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_proyector.png" alt="ciencia_proyector">
+                    <h2>Proyector espacial</h2>
+                    <p class="precio">Precio: 42.00€</p>
+                </div>
+                <div class="producto" data-categoria="juguetes-electronicos">
+                    <img src="images/ciencia_telescopio.png" alt="ciencia_telescopio">
+                    <h2>Telescopio multimedia</h2>
+                    <p class="precio">Precio: 119.99€</p>
+                </div>
+
+
+                <!-- Productos de Juegos -->
+                <div class="producto" data-categoria="juegos">
+                    <img src="images/mesa_ahorcado.png" alt="mesa_ahorcado">
+                    <h2>Ahorcado</h2>
+                    <p class="precio">Precio: 29.99€</p>
+                </div>
+                <div class="producto" data-categoria="juegos">
+                    <img src="images/mesa_espia.png" alt="mesa_espia">
+                    <h2>Cámara espía</h2>
+                    <p class="precio">Precio: 39.99€</p>
+                </div>
+                <div class="producto" data-categoria="juegos">
+                    <img src="images/mesa_monos.png" alt="mesa_monos">
+                    <h2>Monos locos</h2>
+                    <p class="precio">Precio: 21.00€</p>
+                </div>
+                <div class="producto" data-categoria="juegos">
+                    <img src="images/mesa_pirata.png" alt="mesa_pirata">
+                    <h2>Piratix</h2>
+                    <p class="precio">Precio: 39.99€</p>
+                </div>
+                <div class="producto" data-categoria="juegos">
+                    <img src="images/mesa_sacamuelas.png" alt="mesa_sacamuelas">
+                    <h2>Sacamuelas</h2>
+                    <p class="precio">Precio: 23.95€</p>
+                </div>
+                <div class="producto" data-categoria="juegos">
+                    <img src="images/mesa_virus.png" alt="mesa_virus">
+                    <h2>Virus</h2>
+                    <p class="precio">Precio: 24.95€</p>
+                </div>
+
+            </section>
+
+
+        </div>
+
+
+        <!-- Sección de experiencias -->
+        <div id="Experiencias" class="Pagina">
+            <h2 class="Titulos">Elige una experiencia navideña</h2>
+            <div class="experiencia-contenedor">
+                <!-- Primera experiencia -->
+                <div class="tarjeta-experiencia producto">
+                    <h3 class="texto-experiencia">RESERVA UN PASEO EN TRINEO EN EL POLO NORTE</h3>
+                    <img src="images/trineo.jpg" alt="Trineo en el Polo Norte">
+                </div>
+                <div class="tarjeta-experiencia producto">
+                    <h3 class="texto-experiencia">VISITA EL PUEBLO DE PAPÁ NOEL</h3>
+                    <img src="images/pueblo.jpg" alt="Pueblo de Papá Noel">
+                </div>
+
+                <div class="tarjeta-experiencia producto">
+                    <h3 class="texto-experiencia">CONOCE A PAPÁ NOEL</h3>
+                    <img src="images/conoce_papa_noel.jpg" alt="Conoce a Papá Noel">
+                </div>
+
+                <div class="tarjeta-experiencia producto">
+                    <h3 class="texto-experiencia">UN DÍA CON LOS RENOS DE PAPÁ NOEL</h3>
+                    <img src="images/renos_experiencia.jpg" alt="Día con los renos">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>

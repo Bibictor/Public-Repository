@@ -1,0 +1,255 @@
+2. Configuraciones iniciales
+
+RA y RB
+
+configure terminal
+interface eth0.0
+no ip address 192.168.0.1/24
+end
+
+
+configure terminal
+interface eth0.1
+no ip address 192.168.1.1/24
+end
+
+
+configure terminal
+interface eth0.2
+no ip address 192.168.2.1/24
+end
+
+
+configure terminal
+interface eth0.3
+no ip address 192.168.3.1/24
+end
+
+configure terminal
+interface eth0.4
+no ip address 192.168.4.1/24
+end
+
+configure terminal
+interface wlan0
+no ip address 192.168.5.1/24
+end
+
+
+
+EN PCA Y PCB
+
+ip addr show
+sudo ip addr flush dev eth1
+
+PARA PCA 
+
+sudo ip addr add 172.16.29.10/25 dev eth1
+ip addr show dev eth1
+
+En RA
+
+configure terminal
+interface eth0.0
+ip address 172.16.29.1/25
+
+en PCA
+ping -c4 172.16.29.1
+
+
+
+
+
+
+3. “Interconecte” los routers A y B, mediante sus conexiones Ethernet.
+
+
+EN RA
+
+configure terminal
+interface eth0.1
+ip address 172.16.0.1/30
+
+EN RB
+
+configure terminal
+interface eth0.1
+ip address 172.16.0.2/30
+
+configure terminal
+interface eth0.0
+ip address 172.16.30.1/25
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+resumen RA:
+
+
+configure terminal
+interface eth0.0
+no ip address 192.168.0.1/24
+end
+
+
+configure terminal
+interface eth0.1
+no ip address 192.168.1.1/24
+end
+
+
+configure terminal
+interface eth0.2
+no ip address 192.168.2.1/24
+end
+
+
+configure terminal
+interface eth0.3
+no ip address 192.168.3.1/24
+end
+
+configure terminal
+interface eth0.4
+no ip address 192.168.4.1/24
+end
+
+configure terminal
+interface wlan0
+no ip address 192.168.5.1/24
+end
+
+
+
+configure terminal
+interface eth0.0
+ip address 172.16.29.1/25
+end
+
+
+
+configure terminal
+interface eth0.1
+ip address 172.16.0.1/30
+end
+
+
+configure terminal
+ip route 172.16.30.0 255.255.255.128 172.16.0.2
+end
+
+
+
+resumen RB:
+
+
+configure terminal
+interface eth0.0
+no ip address 192.168.0.1/24
+end
+
+
+configure terminal
+interface eth0.1
+no ip address 192.168.1.1/24
+end
+
+
+configure terminal
+interface eth0.2
+no ip address 192.168.2.1/24
+end
+
+
+configure terminal
+interface eth0.3
+no ip address 192.168.3.1/24
+end
+
+configure terminal
+interface eth0.4
+no ip address 192.168.4.1/24
+end
+
+configure terminal
+interface wlan0
+no ip address 192.168.5.1/24
+end
+
+
+
+
+configure terminal
+interface eth0.1
+ip address 172.16.0.2/30
+end
+
+configure terminal
+interface eth0.0
+ip address 172.16.30.1/25
+end
+
+
+configure terminal
+ip route 172.16.29.0 255.255.255.128 172.16.0.1
+end
+
+
+
+resumen PCA:
+
+
+ip addr show
+sudo ip addr flush dev eth1
+
+sudo ip addr add 172.16.29.10/25 dev eth1
+ip addr show dev eth1
+
+ping -c4 172.16.29.1
+
+
+sudo ip route add 172.16.30.0/25 via 172.16.29.1 dev eth1
+
+
+sudo ip route add default via 172.16.29.1 dev eth1
+
+
+
+
+resumen PCB:
+
+
+ip addr show
+sudo ip addr flush dev eth1
+
+sudo ip addr add 172.16.30.10/25 dev eth1
+ip addr show dev eth1
+
+sudo ip route add 172.16.29.0/25 via 172.16.30.1 dev eth1
